@@ -6,47 +6,58 @@ and raw TCP/UDP, and runs as a single node or as a control plane with data plane
 
 Website: [ferrumedge.com](https://ferrumedge.com) · [Install guides](https://ferrumedge.com/install) · [Release overview](https://ferrumedge.com/releases)
 
-### Projects
+### Projects & Ferrum Edge v1.0 compatibility matrix
 
-| Project | What it is | Latest release | Edge pairing (per its release record) |
-| --- | --- | --- | --- |
-| [ferrum-edge](https://github.com/ferrum-edge/ferrum-edge) | The gateway: proxy, API gateway, AI gateway, and mesh. | [v0.9.21](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v0.9.21) | — |
-| [ferrum-contracts](https://github.com/ferrum-edge/ferrum-contracts) | Versioned cross-product wire contracts: schemas, vocabularies, and conformance fixtures. | [contracts-edge-0.9.21](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-0.9.21) | Matches Edge v0.9.21 |
-| [ferrum-foundry](https://github.com/ferrum-edge/ferrum-foundry) | Admin panel for a Ferrum Edge gateway. | [v0.5.6](https://github.com/ferrum-edge/ferrum-foundry/releases/tag/v0.5.6) | Qualified with Edge v0.9.20 and contracts-edge-0.9.20 |
-| [ferrum-nexus](https://github.com/ferrum-edge/ferrum-nexus) | Portal for discovering, publishing, securing, and enabling APIs served through Ferrum Edge. | [v0.6.0](https://github.com/ferrum-edge/ferrum-nexus/releases/tag/v0.6.0) (source build; needs a new database, no upgrade from v0.5.2) | Tested only with Edge v0.9.20 |
-| [ferrum-alloy](https://github.com/ferrum-edge/ferrum-alloy) | Toolkit for Rust API services on Axum, built to run behind Ferrum Edge. | [v0.1.0](https://github.com/ferrum-edge/ferrum-alloy/releases/tag/v0.1.0) (Git tag only; not on crates.io) | Supports Edge v0.9.20 and v0.9.19 |
-| [ferrum-anvil](https://github.com/ferrum-edge/ferrum-anvil) | Desktop and command-line API testing client. | [0.1.9](https://github.com/ferrum-edge/ferrum-anvil/releases/tag/anvil-v0.1.9) security release; unsigned preview installers | — |
-| [ferrum-edge-git-forge-ops](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops) | GitOps workflow for managing Ferrum Edge configuration through pull requests. | No release yet; use from source | — |
-| [ferrum-migration](https://github.com/ferrum-edge/ferrum-migration) | Offline CLI that converts Kong, NGINX, Traefik, Envoy, and Istio ingress configuration into Ferrum Edge resources, settings, and a migration report; anything it cannot reproduce safely is refused or reported. | No release yet; use from source | — (output tested with Edge v0.9.21) |
+| Project | What it is | v1.0 release | Status | Pinned compatibility |
+| --- | --- | --- | --- | --- |
+| [ferrum-edge](https://github.com/ferrum-edge/ferrum-edge) | The gateway: proxy, API gateway, AI gateway, and mesh. | [`v1.0.1`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.0.1) | Published (binaries + multi-arch Docker Hub/GHCR images, `-ebpf`, `-ebpf-tools`) | Baseline (`a2974b9f`) |
+| [ferrum-contracts](https://github.com/ferrum-edge/ferrum-contracts) | Versioned cross-product wire contracts: schemas, vocabularies, and conformance fixtures. | [`contracts-edge-1.0.1`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.0.1) | Published (SSH-signed tag `a834ad82` → `fe3d0661`) | Edge `v1.0.1` |
+| [ferrum-foundry](https://github.com/ferrum-edge/ferrum-foundry) | Admin panel for a Ferrum Edge gateway. | [`v1.0.0`](https://github.com/ferrum-edge/ferrum-foundry/tree/v1.0.0) | Tagged on `main` (19/19 pre-publication gates passed; [release](https://github.com/ferrum-edge/ferrum-foundry/releases) awaiting owner approval) | Edge `v1.0.1` + `contracts-edge-1.0.1` |
+| [ferrum-nexus](https://github.com/ferrum-edge/ferrum-nexus) | Portal for discovering, publishing, securing, and enabling APIs served through Ferrum Edge. | [`v1.0.0`](https://github.com/ferrum-edge/ferrum-nexus/releases/tag/v1.0.0) | Published (tagged source build) | Edge `v1.0.1` + `contracts-edge-1.0.1` |
+| [ferrum-alloy](https://github.com/ferrum-edge/ferrum-alloy) | Toolkit for Rust API services on Axum, built to run behind Ferrum Edge. | [`v1.0.0`](https://github.com/ferrum-edge/ferrum-alloy/releases/tag/v1.0.0) | Published (Git tag only; not on crates.io) | Edge `v1.0.1` + `contracts-edge-1.0.1` |
+| [ferrum-anvil](https://github.com/ferrum-edge/ferrum-anvil) | Desktop and command-line API testing client. | [`anvil-v1.0.0`](https://github.com/ferrum-edge/ferrum-anvil/tree/anvil-v1.0.0) (`1.0.0`) | Tagged on `main` (preflight passed; [release](https://github.com/ferrum-edge/ferrum-anvil/releases) awaiting owner approval) | Edge `v1.0.1` + `contracts-edge-1.0.1` + Alloy `v1.0.0` |
+| [ferrum-edge-git-forge-ops](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops) | GitOps workflow for managing Ferrum Edge configuration through pull requests. | [`v1.0.0` on `main`](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/commit/5956cdcd235567c496a42dc13f349989e7ff5152) | Landed on `main` (ready for [#266](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/issues/266) human lifecycle acceptance and `v1.0.0` tag publication) | Edge `v1.0.1` + `contracts-edge-1.0.1` |
+| [ferrum-migration](https://github.com/ferrum-edge/ferrum-migration) | Offline CLI that converts Kong, NGINX, Traefik, Envoy, and Istio ingress configuration into Ferrum Edge resources, settings, and a migration report; anything it cannot reproduce safely is refused or reported. | [`v1.0.0`](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.0.0) | Published | Edge `v1.0.1` |
 
-The table distinguishes published release versions from documented Edge pairings.
-Check each project's release notes before pairing it with a different gateway version.
-
-### 1.0 status
-
-As of 2026-11-27, no 1.0.0 of any project is published; the releases above stay the supported ones until each 1.0.0 is
-published. ferrum-edge `main` is prepared as 1.0.0 (no prerelease tags). The owner's dispatch starts its production release,
-and 1.0.0 is published once the release validation gate and the production build and publish workflow succeed; upgrading
-from 0.9.x rebuilds and restores every database ([Upgrading to 1.0.0](https://github.com/ferrum-edge/ferrum-edge/blob/main/docs/upgrade_guide.md#upgrading-to-100)).
-`contracts-edge-1.0.0` is then cut from the Edge release commit, and Foundry, Nexus, Alloy, Anvil and GitForgeOps each pin
-both and release 1.0.0 (for GitForgeOps its first release, after a human acceptance run). Anvil 1.0.0 also waits on signed
-macOS and Windows installers and their clean-install acceptance ([release checklist](https://github.com/ferrum-edge/ferrum-anvil/blob/main/docs/release.md#owner-checklist-turning-signing-on),
-[ferrum-anvil#2](https://github.com/ferrum-edge/ferrum-anvil/issues/2)); until then its installers stay an unsigned preview.
-ferrum-migration stays 0.x as a preview. The other candidates and what each waits on are listed at
-[ferrumedge.com/releases#v1-candidates](https://ferrumedge.com/releases#v1-candidates). This section and the table are
-refreshed as each product publishes.
+Every project in the **Ferrum Edge v1.0** family pins published Ferrum Edge
+[`v1.0.1`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.0.1) (commit
+`a2974b9f1594de32fec3722612f899946486a8ab`, multi-arch Docker Hub/GHCR image digest
+`sha256:c86003cf66cf4906e9c9753f6570525c9b5a477b32eeebdf313a1821e9bce631`, with `v1.0.1-ebpf` and
+`v1.0.1-ebpf-tools` variants) and, where applicable, the SSH-signed
+[`contracts-edge-1.0.1`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.0.1)
+contract baseline (tag `a834ad82cc4c5e987eba122f542e9d3aee90d1b8` → commit
+`fe3d0661d5262fb920fe44c481b73f1bd1c5df7d`). Check each project's compatibility record and release
+notes before pairing it with a different gateway version.
 
 ### Get started
 
-- **Gateway:** download a binary or pull `ferrumedge/ferrum-edge` from the
-  [latest published release](https://github.com/ferrum-edge/ferrum-edge/releases/latest) (checksums included), then follow the
-  [ferrum-edge README](https://github.com/ferrum-edge/ferrum-edge/blob/main/README.md).
-- **Foundry:** read [Upgrading](https://github.com/ferrum-edge/ferrum-foundry/blob/v0.5.6/docs/release-notes/v0.5.6.md#upgrading)
-  and the [compatibility record](https://github.com/ferrum-edge/ferrum-foundry/blob/v0.5.6/docs/compatibility.json) before deploying.
-- **Nexus:** the [getting-started walkthrough](https://github.com/ferrum-edge/ferrum-nexus/blob/v0.6.0/docs/getting-started.md).
-- **Alloy:** the [getting-started guide](https://github.com/ferrum-edge/ferrum-alloy/blob/v0.1.0/docs/getting-started.md).
-- **Anvil:** download from the [0.1.9 release](https://github.com/ferrum-edge/ferrum-anvil/releases/tag/anvil-v0.1.9) and verify with
-  `SHA256SUMS` before running; see the [upgrade guide](https://github.com/ferrum-edge/ferrum-anvil/blob/anvil-v0.1.9/docs/upgrade-guide.md#019).
+- **Gateway:** download a binary or pull `ferrumedge/ferrum-edge:v1.0.1` (or
+  `ghcr.io/ferrum-edge/ferrum-edge:v1.0.1`) from the
+  [v1.0.1 release](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.0.1) (checksums included), then follow the
+  [ferrum-edge README](https://github.com/ferrum-edge/ferrum-edge/blob/v1.0.1/README.md).
+- **Contracts:** inspect the pinned wire schemas, vocabularies, and conformance fixtures at
+  [`contracts-edge-1.0.1`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.0.1).
+- **Foundry:** read the
+  [v1.0.0 release notes](https://github.com/ferrum-edge/ferrum-foundry/blob/v1.0.0/docs/release-notes/v1.0.0.md),
+  [getting-started guide](https://github.com/ferrum-edge/ferrum-foundry/blob/v1.0.0/docs/getting-started.md), and
+  [compatibility record](https://github.com/ferrum-edge/ferrum-foundry/blob/v1.0.0/docs/compatibility.json) before deploying,
+  and check the [Releases page](https://github.com/ferrum-edge/ferrum-foundry/releases) once `v1.0.0` publication is approved.
+- **Nexus:** follow the
+  [getting-started walkthrough](https://github.com/ferrum-edge/ferrum-nexus/blob/v1.0.0/docs/getting-started.md)
+  and review the [v1.0.0 release notes](https://github.com/ferrum-edge/ferrum-nexus/releases/tag/v1.0.0).
+- **Alloy:** follow the
+  [getting-started guide](https://github.com/ferrum-edge/ferrum-alloy/blob/v1.0.0/docs/getting-started.md) and depend on
+  tag [`v1.0.0`](https://github.com/ferrum-edge/ferrum-alloy/releases/tag/v1.0.0).
+- **Anvil:** follow the
+  [Anvil README](https://github.com/ferrum-edge/ferrum-anvil/blob/anvil-v1.0.0/README.md), review the
+  [1.0.0 upgrade guide](https://github.com/ferrum-edge/ferrum-anvil/blob/anvil-v1.0.0/docs/upgrade-guide.md#100), and check the
+  [Releases page](https://github.com/ferrum-edge/ferrum-anvil/releases) once `anvil-v1.0.0` publication is approved.
+- **GitForgeOps:** follow the
+  [Quickstart](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/blob/main/docs/quickstart.md) and track `v1.0.0`
+  acceptance in [ferrum-edge-git-forge-ops#266](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/issues/266).
+- **Migration:** install from the
+  [v1.0.0 release](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.0.0) and follow the
+  [ferrum-migration README](https://github.com/ferrum-edge/ferrum-migration/blob/v1.0.0/README.md).
 
 ### License
 
