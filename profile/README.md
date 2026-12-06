@@ -17,7 +17,7 @@ Website: [ferrumedge.com](https://ferrumedge.com) · [Install guides](https://fe
 | [ferrum-alloy](https://github.com/ferrum-edge/ferrum-alloy) | Toolkit for Rust API services on Axum, built to run behind Ferrum Edge. | [`v1.0.0`](https://github.com/ferrum-edge/ferrum-alloy/releases/tag/v1.0.0) | Published (source distributed via Git) | Edge `v1.0.1` + `contracts-edge-1.0.1` |
 | [ferrum-anvil](https://github.com/ferrum-edge/ferrum-anvil) | Desktop and command-line API testing client. | [`anvil-v1.0.0`](https://github.com/ferrum-edge/ferrum-anvil/releases/tag/anvil-v1.0.0) (`1.0.0`) | Published (35 verified desktop/CLI/SBOM/updater assets, commit `f0ecc088`) | Edge `v1.0.1` + `contracts-edge-1.0.1` + Alloy `v1.0.0` |
 | [ferrum-edge-git-forge-ops](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops) | GitOps workflow for managing Ferrum Edge configuration through pull requests. | [`v1.0.1`](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/releases/tag/v1.0.1) | Published (multi-arch Docker Hub/GHCR images, commit `a8e5757b`, digest `sha256:3342387dbd1357fc6cd0d033814b403b5622be1053c523c536e8401abc6d5dd6`) | Edge `v1.0.1` + `contracts-edge-1.0.1` |
-| [ferrum-migration](https://github.com/ferrum-edge/ferrum-migration) | Offline CLI that converts Kong, NGINX, Traefik, Envoy, and Istio ingress configuration into Ferrum Edge resources, settings, and a migration report; anything it cannot reproduce safely is refused or reported. | [`v1.0.0`](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.0.0) | Published | Edge `v1.0.1` |
+| [ferrum-migration](https://github.com/ferrum-edge/ferrum-migration) | Offline CLI that converts Kong, NGINX, Traefik, Envoy, and Istio ingress configuration into Ferrum Edge resources, settings, and a migration report; anything it cannot reproduce safely is refused or reported. | [`v1.0.1`](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.0.1) | Published ([PyPI](https://pypi.org/project/ferrum-migration/1.0.1/) & GitHub Releases, commit `77d5f430`) | Edge `v1.0.1` |
 
 All 8 projects in the **Ferrum Edge v1.0** family are published, anchored on Ferrum Edge
 [`v1.0.1`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.0.1) (commit
@@ -63,9 +63,11 @@ notes before pairing it with a different gateway version.
   `a8e5757b1092228a3aa8e8e170c020801f76e476`) from the
   [v1.0.1 release](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/releases/tag/v1.0.1) and follow the
   [Quickstart](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/blob/v1.0.1/docs/quickstart.md).
-- **Migration:** install from the
-  [v1.0.0 release](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.0.0) and follow the
-  [ferrum-migration README](https://github.com/ferrum-edge/ferrum-migration/blob/v1.0.0/README.md).
+- **Migration:** run `pip install ferrum-migration` via
+  [PyPI](https://pypi.org/project/ferrum-migration/1.0.1/) or download the wheel/sdist (with
+  `SHA256SUMS`, commit `77d5f430e4c46913db709c200ed7e820552c95e2`) from the
+  [v1.0.1 release](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.0.1), then follow
+  the [ferrum-migration README](https://github.com/ferrum-edge/ferrum-migration/blob/v1.0.1/README.md).
 
 ### License
 
