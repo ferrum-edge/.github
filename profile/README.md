@@ -4,7 +4,7 @@ Ferrum Edge is an edge proxy written in Rust. One binary serves as a reverse pro
 AI gateway, and service mesh data plane. It supports HTTP/1.1, HTTP/2, HTTP/3, WebSocket, gRPC,
 and raw TCP/UDP, and runs as a single node or as a control plane with data planes.
 
-Website: [ferrumedge.com](https://ferrumedge.com) · [Install guides](https://ferrumedge.com/install) · [Release overview](https://ferrumedge.com/releases)
+Website: [ferrumedge.com](https://ferrumedge.com) · [Install guides](https://ferrumedge.com/install)
 
 ### Projects & Ferrum Edge v1.0 compatibility matrix
 
