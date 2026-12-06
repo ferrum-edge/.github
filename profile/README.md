@@ -4,7 +4,7 @@ Ferrum Edge is an edge proxy written in Rust. One binary serves as a reverse pro
 AI gateway, and service mesh data plane. It supports HTTP/1.1, HTTP/2, HTTP/3, WebSocket, gRPC,
 and raw TCP/UDP, and runs as a single node or as a control plane with data planes.
 
-Website: [ferrumedge.com](https://ferrumedge.com) · [Install guides](https://ferrumedge.com/install)
+Website: [ferrumedge.com](https://ferrumedge.com) · [Install guides](https://ferrumedge.com/install) · [Release overview](https://ferrumedge.com/releases)
 
 ### Projects & Ferrum Edge v1.0 compatibility matrix
 
@@ -16,7 +16,7 @@ Website: [ferrumedge.com](https://ferrumedge.com) · [Install guides](https://fe
 | [ferrum-nexus](https://github.com/ferrum-edge/ferrum-nexus) | Portal for discovering, publishing, securing, and enabling APIs served through Ferrum Edge. | [`v1.0.0`](https://github.com/ferrum-edge/ferrum-nexus/releases/tag/v1.0.0) | Published (tagged source build) | Edge `v1.0.1` + `contracts-edge-1.0.1` |
 | [ferrum-alloy](https://github.com/ferrum-edge/ferrum-alloy) | Toolkit for Rust API services on Axum, built to run behind Ferrum Edge. | [`v1.0.0`](https://github.com/ferrum-edge/ferrum-alloy/releases/tag/v1.0.0) | Published (source distributed via Git) | Edge `v1.0.1` + `contracts-edge-1.0.1` |
 | [ferrum-anvil](https://github.com/ferrum-edge/ferrum-anvil) | Desktop and command-line API testing client. | [`anvil-v1.0.0`](https://github.com/ferrum-edge/ferrum-anvil/releases/tag/anvil-v1.0.0) (`1.0.0`) | Published (35 verified desktop/CLI/SBOM/updater assets, commit `f0ecc088`) | Edge `v1.0.1` + `contracts-edge-1.0.1` + Alloy `v1.0.0` |
-| [ferrum-edge-git-forge-ops](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops) | GitOps workflow for managing Ferrum Edge configuration through pull requests. | [`v1.0.1`](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/releases/tag/v1.0.1) | Published (multi-arch Docker Hub image; GHCR requires package access; commit `a8e5757b`, digest `sha256:3342387dbd1357fc6cd0d033814b403b5622be1053c523c536e8401abc6d5dd6`) | Edge `v1.0.1` + `contracts-edge-1.0.1` |
+| [ferrum-edge-git-forge-ops](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops) | GitOps workflow for managing Ferrum Edge configuration through pull requests. | [`v1.0.1`](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/releases/tag/v1.0.1) | Published (multi-arch Docker Hub/GHCR images, commit `a8e5757b`, digest `sha256:3342387dbd1357fc6cd0d033814b403b5622be1053c523c536e8401abc6d5dd6`) | Edge `v1.0.1` + `contracts-edge-1.0.1` |
 | [ferrum-migration](https://github.com/ferrum-edge/ferrum-migration) | Offline CLI that converts Kong, NGINX, Traefik, Envoy, and Istio ingress configuration into Ferrum Edge resources, settings, and a migration report; anything it cannot reproduce safely is refused or reported. | [`v1.0.0`](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.0.0) | Published | Edge `v1.0.1` |
 
 All 8 projects in the **Ferrum Edge v1.0** family are published, anchored on Ferrum Edge
@@ -57,10 +57,10 @@ notes before pairing it with a different gateway version.
   [`anvil-v1.0.0` release](https://github.com/ferrum-edge/ferrum-anvil/releases/tag/anvil-v1.0.0), follow the
   [Anvil README](https://github.com/ferrum-edge/ferrum-anvil/blob/anvil-v1.0.0/README.md), and review the
   [1.0.0 upgrade guide](https://github.com/ferrum-edge/ferrum-anvil/blob/anvil-v1.0.0/docs/upgrade-guide.md#100).
-- **GitForgeOps:** pull `ferrumedge/ferrum-edge-git-forge-ops:v1.0.1` (multi-arch digest
+- **GitForgeOps:** pull `ferrumedge/ferrum-edge-git-forge-ops:v1.0.1` (or
+  `ghcr.io/ferrum-edge/ferrum-edge-git-forge-ops:v1.0.1`, multi-arch digest
   `sha256:3342387dbd1357fc6cd0d033814b403b5622be1053c523c536e8401abc6d5dd6`, commit
-  `a8e5757b1092228a3aa8e8e170c020801f76e476`; `ghcr.io/ferrum-edge/ferrum-edge-git-forge-ops:v1.0.1`
-  carries the same digest and currently requires GHCR package access) from the
+  `a8e5757b1092228a3aa8e8e170c020801f76e476`) from the
   [v1.0.1 release](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/releases/tag/v1.0.1) and follow the
   [Quickstart](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/blob/v1.0.1/docs/quickstart.md).
 - **Migration:** install from the
