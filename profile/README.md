@@ -29,6 +29,15 @@ contract baseline (tag `a834ad82cc4c5e987eba122f542e9d3aee90d1b8` → commit
 `fe3d0661d5262fb920fe44c481b73f1bd1c5df7d`). Check each project's compatibility record and release
 notes before pairing it with a different gateway version.
 
+### Deployment and distribution
+
+These repositories ship and install the v1.0 family. They are not part of the release family above.
+
+| Project | What it is | Status |
+| --- | --- | --- |
+| [ferrum-bastion](https://github.com/ferrum-edge/ferrum-bastion) | CLI that deploys the Ferrum product suite with Docker Compose, Helm, Ansible, or OpenTofu/Terraform from one `ferrum-stack.yaml`, pinned to a catalog of suite releases (current suite `2026.12.0`). | Pre-release (CLI `0.1.0`, no published release; build from source) |
+| [homebrew-tap](https://github.com/ferrum-edge/homebrew-tap) | Homebrew tap for macOS and Linux: `ferrum-edge`, `ferrum-anvil-cli`, `ferrum-migration`, `ferrum-gitforgeops`, and `ferrum-anvil-desktop`. | Available (`brew install ferrum-edge/tap/<formula>`) |
+
 ### Get started
 
 - **Gateway:** download a binary or pull `ferrumedge/ferrum-edge:v1.0.1` (or
@@ -68,6 +77,14 @@ notes before pairing it with a different gateway version.
   `SHA256SUMS`, commit `77d5f430e4c46913db709c200ed7e820552c95e2`) from the
   [v1.0.1 release](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.0.1), then follow
   the [ferrum-migration README](https://github.com/ferrum-edge/ferrum-migration/blob/v1.0.1/README.md).
+- **Homebrew:** run `brew install ferrum-edge/tap/ferrum-edge` (or `ferrum-anvil-cli`, `ferrum-migration`,
+  `ferrum-gitforgeops`, `ferrum-anvil-desktop`); see the
+  [homebrew-tap README](https://github.com/ferrum-edge/homebrew-tap/blob/main/README.md) for supported platforms
+  and tap trust.
+- **Bastion:** build the CLI from source and follow the
+  [Bastion README](https://github.com/ferrum-edge/ferrum-bastion/blob/main/README.md); its
+  [status document](https://github.com/ferrum-edge/ferrum-bastion/blob/main/docs/STATUS.md) lists what has been
+  exercised.
 
 ### License
 
