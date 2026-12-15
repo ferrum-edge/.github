@@ -11,7 +11,7 @@ Website: [ferrumedge.com](https://ferrumedge.com) · [Install guides](https://fe
 | Project | What it is | v1.1 release | Status | Pinned compatibility |
 | --- | --- | --- | --- | --- |
 | [ferrum-edge](https://github.com/ferrum-edge/ferrum-edge) | The gateway: proxy, API gateway, AI gateway, and mesh. | [`v1.1.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.1.0) (latest patch: [`v1.1.1`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.1.1)) | Published (binaries + multi-arch Docker Hub/GHCR images, `-ebpf`, `-ebpf-tools`) | Baseline (`2835498f`) |
-| [ferrum-contracts](https://github.com/ferrum-edge/ferrum-contracts) | Versioned cross-product wire contracts: schemas, vocabularies, and conformance fixtures. | [`contracts-edge-1.1.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.1.0) | Published (SSH-signed tag `37ca1518` → `d773575a`) | Edge `v1.1.0` |
+| [ferrum-contracts](https://github.com/ferrum-edge/ferrum-contracts) | Versioned cross-product wire contracts: schemas, vocabularies, and conformance fixtures. | [`contracts-edge-1.1.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.1.0) (latest patch: [`contracts-edge-1.1.1`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.1.1)) | Published (SSH-signed tag `37ca1518` → `d773575a`) | Edge `v1.1.0` |
 | [ferrum-foundry](https://github.com/ferrum-edge/ferrum-foundry) | Admin panel for a Ferrum Edge gateway. | [`v1.1.0`](https://github.com/ferrum-edge/ferrum-foundry/releases/tag/v1.1.0) | Published (multi-arch Docker Hub/GHCR images, commit `922bb6ee`, digest `sha256:8a3fba340b5cb0b3df29e3e584c0b0de34fb6242e9e9922c98c18f65e9c8cff4`) | Edge `v1.1.0` + `contracts-edge-1.1.0` |
 | [ferrum-nexus](https://github.com/ferrum-edge/ferrum-nexus) | Portal for discovering, publishing, securing, and enabling APIs served through Ferrum Edge. | [`v1.1.0`](https://github.com/ferrum-edge/ferrum-nexus/releases/tag/v1.1.0) | Published (tagged source build, commit `e8af138d`) | Edge `v1.1.0` + `contracts-edge-1.1.0` |
 | [ferrum-alloy](https://github.com/ferrum-edge/ferrum-alloy) | Toolkit for Rust API services on Axum, built to run behind Ferrum Edge. | [`v1.1.0`](https://github.com/ferrum-edge/ferrum-alloy/releases/tag/v1.1.0) | Published ([crates.io](https://crates.io/crates/ferrum-alloy/1.1.0) + Git tag, SBOM, commit `ed228498`) | Edge `v1.1.0` (also supports `v1.0.1`) + `contracts-edge-1.1.0` |
@@ -32,9 +32,12 @@ notes before pairing it with a different gateway version.
 Ferrum Edge [`v1.1.1`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.1.1) (2026-12-12, commit
 `ff9cd8e0fc4a1456505d378d922773e9b3fbdb13`, image digest
 `sha256:0eff61885c189f43cd884c93fa086575cc61104a21cb17a5d77ee3f20de4d05c`) is a security and bug-fix
-patch on the 1.1 line. It pairs with `contracts-edge-1.1.1`, which is not published yet, and no
-other project above is qualified against it yet. Control and data planes must run the same patch
-version; see [Upgrading to 1.1.1](https://github.com/ferrum-edge/ferrum-edge/blob/v1.1.1/docs/upgrade_guide.md#upgrading-to-111).
+patch on the 1.1 line. It pairs with
+[`contracts-edge-1.1.1`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.1.1)
+(published 2026-12-14, SSH-signed tag `711900cdedf00c5b8b5616d733854bf36f64ddc4` → commit
+`10dd907b8051372b69cac1e699ba6bada4ac8688`). No other project above is qualified against Edge
+`v1.1.1` or `contracts-edge-1.1.1` yet, so the pins in the table are unchanged. Control and data
+planes must run the same patch version; see [Upgrading to 1.1.1](https://github.com/ferrum-edge/ferrum-edge/blob/v1.1.1/docs/upgrade_guide.md#upgrading-to-111).
 
 ### Deployment and distribution
 
@@ -53,7 +56,9 @@ These repositories ship and install the Ferrum suite. They are not part of the r
   [ferrum-edge README](https://github.com/ferrum-edge/ferrum-edge/blob/v1.1.0/README.md). The
   [v1.1.1 patch](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.1.1) is available as `ferrumedge/ferrum-edge:v1.1.1`.
 - **Contracts:** inspect the pinned wire schemas, vocabularies, and conformance fixtures at
-  [`contracts-edge-1.1.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.1.0).
+  [`contracts-edge-1.1.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.1.0). The
+  [`contracts-edge-1.1.1` patch](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.1.1)
+  holds the contracts for Edge `v1.1.1`.
 - **Foundry:** pull `ferrumedge/ferrum-foundry:v1.1.0` (or
   `ghcr.io/ferrum-edge/ferrum-foundry:v1.1.0`, multi-arch digest
   `sha256:8a3fba340b5cb0b3df29e3e584c0b0de34fb6242e9e9922c98c18f65e9c8cff4`, commit
