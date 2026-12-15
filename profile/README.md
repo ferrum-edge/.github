@@ -64,11 +64,15 @@ These repositories ship and install the Ferrum suite. They are not part of the r
   `sha256:8a3fba340b5cb0b3df29e3e584c0b0de34fb6242e9e9922c98c18f65e9c8cff4`, commit
   `922bb6eeac644baa74fbd5b39444b4d548746e9c`) from the
   [v1.1.0 release](https://github.com/ferrum-edge/ferrum-foundry/releases/tag/v1.1.0) (with its
-  [compatibility record](https://github.com/ferrum-edge/ferrum-foundry/blob/v1.1.0/docs/compatibility.json) and
+  [finalized compatibility record](https://github.com/ferrum-edge/ferrum-foundry/blob/07eb245740632e446ff5cfbe9c85fe27f169bba0/docs/release-notes/v1.1.0.compatibility.json) and
   [release workflow run](https://github.com/ferrum-edge/ferrum-foundry/actions/runs/47794173548)),
   and review the
-  [v1.1.0 release notes](https://github.com/ferrum-edge/ferrum-foundry/blob/v1.1.0/docs/release-notes/v1.1.0.md)
-  and [getting-started guide](https://github.com/ferrum-edge/ferrum-foundry/blob/v1.1.0/docs/getting-started.md).
+  [v1.1.0 release notes](https://github.com/ferrum-edge/ferrum-foundry/blob/07eb245740632e446ff5cfbe9c85fe27f169bba0/docs/release-notes/v1.1.0.md)
+  and [getting-started guide](https://github.com/ferrum-edge/ferrum-foundry/blob/07eb245740632e446ff5cfbe9c85fe27f169bba0/docs/getting-started.md).
+  These links are pinned to Foundry commit `07eb2457`, which recorded the publication; the copies inside the
+  `v1.1.0` tag were written before publication, and the starter in a `v1.1.0` checkout still defaults to the
+  v1.0.0 image, so there run
+  `FOUNDRY_IMAGE=ferrumedge/ferrum-foundry@sha256:8a3fba340b5cb0b3df29e3e584c0b0de34fb6242e9e9922c98c18f65e9c8cff4 ./bootstrap-demo.sh`.
 - **Nexus:** follow the
   [getting-started walkthrough](https://github.com/ferrum-edge/ferrum-nexus/blob/v1.1.0/docs/getting-started.md)
   and review the [v1.1.0 release notes](https://github.com/ferrum-edge/ferrum-nexus/releases/tag/v1.1.0).
