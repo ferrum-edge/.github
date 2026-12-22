@@ -10,7 +10,7 @@ Website: [ferrumedge.com](https://ferrumedge.com) · [Install guides](https://fe
 
 | Project | What it is | v1.2 release | Status | Pinned compatibility |
 | --- | --- | --- | --- | --- |
-| [ferrum-edge](https://github.com/ferrum-edge/ferrum-edge) | The gateway: proxy, API gateway, AI gateway, and mesh. | [`v1.2.1`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.2.1) (the other projects are qualified on [`v1.2.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.2.0)) | Published (binaries + multi-arch Docker Hub/GHCR images, `-ebpf`, `-ebpf-tools`) | Newest release (`@@EDGE121_SHA8@@`); baseline `v1.2.0` (`@@EDGE_SHA8@@`) |
+| [ferrum-edge](https://github.com/ferrum-edge/ferrum-edge) | The gateway: proxy, API gateway, AI gateway, and mesh. | [`v1.2.1`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.2.1) (the companions were released against [`v1.2.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.2.0); their checks also pass on `v1.2.1`) | Published (binaries + multi-arch Docker Hub/GHCR images, `-ebpf`, `-ebpf-tools`) | Newest release (`@@EDGE121_SHA8@@`); baseline `v1.2.0` (`@@EDGE_SHA8@@`) |
 | [ferrum-contracts](https://github.com/ferrum-edge/ferrum-contracts) | Versioned cross-product wire contracts: schemas, vocabularies, and conformance fixtures. | [`contracts-edge-1.2.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.2.0) (for Edge `v1.2.1`: [`contracts-edge-1.2.1`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.2.1)) | Published (SSH-signed tag `@@CONTRACTS_TAG_OBJECT8@@` → `@@CONTRACTS_SHA8@@`) | Edge `v1.2.0` |
 | [ferrum-foundry](https://github.com/ferrum-edge/ferrum-foundry) | Admin panel for a Ferrum Edge gateway. | [`v1.2.0`](https://github.com/ferrum-edge/ferrum-foundry/releases/tag/v1.2.0) | Published (multi-arch Docker Hub/GHCR images, commit `@@FOUNDRY_SHA8@@`, digest `sha256:@@FOUNDRY_IMAGE@@`) | Edge `v1.2.0` + `contracts-edge-1.2.0` |
 | [ferrum-nexus](https://github.com/ferrum-edge/ferrum-nexus) | Portal for discovering, publishing, securing, and enabling APIs served through Ferrum Edge. | [`v1.2.0`](https://github.com/ferrum-edge/ferrum-nexus/releases/tag/v1.2.0) | Published (tagged source build, commit `@@NEXUS_SHA8@@`) | Edge `v1.2.0` + `contracts-edge-1.2.0` |
@@ -35,9 +35,12 @@ Ferrum Edge [`v1.2.1`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v
 release: a patch with fixes only and no migrations. Its contracts release is
 [`contracts-edge-1.2.1`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.2.1)
 (tag `@@CONTRACTS121_TAG_OBJECT@@` → commit
-`@@CONTRACTS121_SHA@@`). The other projects stay on their 1.2.0 releases and
-are not qualified on `v1.2.1` yet. On 2026-12-22 their checks passed against Edge `main` at commit
-`410fc1dd248df7ea7a4fc3984967f2846ddc96d4`, which holds the same fixes.
+`@@CONTRACTS121_SHA@@`).
+
+The companions (every project above except the gateway and the contracts) were released against Edge v1.2.0. On
+@@CHECK121_DATE@@ their checks also passed on the exact source commit of Edge v1.2.1, so you can run them with
+v1.2.1; no companion update is needed. In a Ferrum Anvil gateway profile, choose 1.2.0: Anvil has no separate catalog
+for 1.2.1.
 
 Control and data planes must run the same Ferrum Edge version, so upgrade them together, also from
 1.2.0 to 1.2.1; see [Upgrading to 1.2.1](https://github.com/ferrum-edge/ferrum-edge/blob/v1.2.1/docs/upgrade_guide.md#upgrading-to-121).
