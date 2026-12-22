@@ -10,8 +10,8 @@ Website: [ferrumedge.com](https://ferrumedge.com) · [Install guides](https://fe
 
 | Project | What it is | v1.2 release | Status | Pinned compatibility |
 | --- | --- | --- | --- | --- |
-| [ferrum-edge](https://github.com/ferrum-edge/ferrum-edge) | The gateway: proxy, API gateway, AI gateway, and mesh. | [`v1.2.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.2.0) | Published (binaries + multi-arch Docker Hub/GHCR images, `-ebpf`, `-ebpf-tools`) | Baseline (`@@EDGE_SHA8@@`) |
-| [ferrum-contracts](https://github.com/ferrum-edge/ferrum-contracts) | Versioned cross-product wire contracts: schemas, vocabularies, and conformance fixtures. | [`contracts-edge-1.2.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.2.0) | Published (SSH-signed tag `@@CONTRACTS_TAG_OBJECT8@@` → `@@CONTRACTS_SHA8@@`) | Edge `v1.2.0` |
+| [ferrum-edge](https://github.com/ferrum-edge/ferrum-edge) | The gateway: proxy, API gateway, AI gateway, and mesh. | [`v1.2.1`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.2.1) (the other projects are qualified on [`v1.2.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.2.0)) | Published (binaries + multi-arch Docker Hub/GHCR images, `-ebpf`, `-ebpf-tools`) | Newest release (`@@EDGE121_SHA8@@`); baseline `v1.2.0` (`@@EDGE_SHA8@@`) |
+| [ferrum-contracts](https://github.com/ferrum-edge/ferrum-contracts) | Versioned cross-product wire contracts: schemas, vocabularies, and conformance fixtures. | [`contracts-edge-1.2.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.2.0) (for Edge `v1.2.1`: [`contracts-edge-1.2.1`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.2.1)) | Published (SSH-signed tag `@@CONTRACTS_TAG_OBJECT8@@` → `@@CONTRACTS_SHA8@@`) | Edge `v1.2.0` |
 | [ferrum-foundry](https://github.com/ferrum-edge/ferrum-foundry) | Admin panel for a Ferrum Edge gateway. | [`v1.2.0`](https://github.com/ferrum-edge/ferrum-foundry/releases/tag/v1.2.0) | Published (multi-arch Docker Hub/GHCR images, commit `@@FOUNDRY_SHA8@@`, digest `sha256:@@FOUNDRY_IMAGE@@`) | Edge `v1.2.0` + `contracts-edge-1.2.0` |
 | [ferrum-nexus](https://github.com/ferrum-edge/ferrum-nexus) | Portal for discovering, publishing, securing, and enabling APIs served through Ferrum Edge. | [`v1.2.0`](https://github.com/ferrum-edge/ferrum-nexus/releases/tag/v1.2.0) | Published (tagged source build, commit `@@NEXUS_SHA8@@`) | Edge `v1.2.0` + `contracts-edge-1.2.0` |
 | [ferrum-alloy](https://github.com/ferrum-edge/ferrum-alloy) | Toolkit for Rust API services on Axum, built to run behind Ferrum Edge. | [`v1.2.0`](https://github.com/ferrum-edge/ferrum-alloy/releases/tag/v1.2.0) | Published ([crates.io](https://crates.io/crates/ferrum-alloy/1.2.0) + Git tag, SBOM, commit `@@ALLOY_SHA8@@`) | Edge `v1.2.0` (also supports `v1.1.1`) + `contracts-edge-1.2.0` |
@@ -29,9 +29,21 @@ contract baseline (tag `@@CONTRACTS_TAG_OBJECT@@` → commit
 `@@CONTRACTS_SHA@@`). Check each project's compatibility record and release
 notes before pairing it with a different gateway version.
 
-Control and data planes must run the same Ferrum Edge version, so upgrade them together. Read
-[Upgrading to 1.2.0](https://github.com/ferrum-edge/ferrum-edge/blob/v1.2.0/docs/upgrade_guide.md#upgrading-to-120)
-first: this release refuses some configurations that 1.1 accepted.
+Ferrum Edge [`v1.2.1`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.2.1) (@@EDGE121_DATE_ISO@@, commit
+`@@EDGE121_SHA@@`, image digest
+`sha256:@@EDGE121_IMAGE_DEFAULT@@`) is the current gateway
+release: a patch with fixes only and no migrations. Its contracts release is
+[`contracts-edge-1.2.1`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.2.1)
+(tag `@@CONTRACTS121_TAG_OBJECT@@` → commit
+`@@CONTRACTS121_SHA@@`). The other projects stay on their 1.2.0 releases and
+are not qualified on `v1.2.1` yet. On 2026-12-22 their checks passed against Edge `main` at commit
+`410fc1dd248df7ea7a4fc3984967f2846ddc96d4`, which holds the same fixes.
+
+Control and data planes must run the same Ferrum Edge version, so upgrade them together, also from
+1.2.0 to 1.2.1; see [Upgrading to 1.2.1](https://github.com/ferrum-edge/ferrum-edge/blob/v1.2.1/docs/upgrade_guide.md#upgrading-to-121).
+Coming from 1.1 or 1.0, read
+[Upgrading to 1.2.0](https://github.com/ferrum-edge/ferrum-edge/blob/v1.2.1/docs/upgrade_guide.md#upgrading-to-120)
+first: 1.2 refuses some configurations that 1.1 accepted.
 
 ### Deployment and distribution
 
@@ -44,12 +56,14 @@ These repositories ship and install the Ferrum suite. They are not part of the r
 
 ### Get started
 
-- **Gateway:** download a binary or pull `ferrumedge/ferrum-edge:v1.2.0` (or
-  `ghcr.io/ferrum-edge/ferrum-edge:v1.2.0`) from the
-  [v1.2.0 release](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.2.0) (checksums included), then follow the
-  [ferrum-edge README](https://github.com/ferrum-edge/ferrum-edge/blob/v1.2.0/README.md).
+- **Gateway:** download a binary or pull `ferrumedge/ferrum-edge:v1.2.1` (or
+  `ghcr.io/ferrum-edge/ferrum-edge:v1.2.1`) from the
+  [v1.2.1 release](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.2.1) (checksums included), then follow the
+  [ferrum-edge README](https://github.com/ferrum-edge/ferrum-edge/blob/v1.2.1/README.md).
 - **Contracts:** inspect the pinned wire schemas, vocabularies, and conformance fixtures at
-  [`contracts-edge-1.2.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.2.0).
+  [`contracts-edge-1.2.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.2.0), which five of the other projects
+  vendor. [`contracts-edge-1.2.1`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.2.1)
+  holds the contracts for Edge `v1.2.1`.
 - **Foundry:** pull `ferrumedge/ferrum-foundry:v1.2.0` (or
   `ghcr.io/ferrum-edge/ferrum-foundry:v1.2.0`, multi-arch digest
   `sha256:@@FOUNDRY_IMAGE@@`, commit
