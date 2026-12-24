@@ -10,7 +10,7 @@ Website: [ferrumedge.com](https://ferrumedge.com) · [Install guides](https://fe
 
 | Project | What it is | Current release | Status | Pinned compatibility |
 | --- | --- | --- | --- | --- |
-| [ferrum-edge](https://github.com/ferrum-edge/ferrum-edge) | The gateway: proxy, API gateway, AI gateway, and mesh. | [`v1.3.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.3.0) (the companions were released against [`v1.2.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.2.0); their checks also pass on `v1.2.1`@@CHECK130_ALSO_MD@@) | Published (binaries + multi-arch Docker Hub/GHCR images, `-ebpf`, `-ebpf-tools`) | Newest release (`@@EDGE130_SHA8@@`); baseline `v1.2.0` (`409d89d6`) |
+| [ferrum-edge](https://github.com/ferrum-edge/ferrum-edge) | The gateway: proxy, API gateway, AI gateway, and mesh. | [`v1.3.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.3.0) (the companions were released against [`v1.2.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.2.0); their checks also pass on `v1.2.1` and `v1.3.0`) | Published (binaries + multi-arch Docker Hub/GHCR images, `-ebpf`, `-ebpf-tools`) | Newest release (`31b54427`); baseline `v1.2.0` (`409d89d6`) |
 | [ferrum-contracts](https://github.com/ferrum-edge/ferrum-contracts) | Versioned cross-product wire contracts: schemas, vocabularies, and conformance fixtures. | [`contracts-edge-1.2.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.2.0) (for Edge `v1.3.0`: [`contracts-edge-1.3.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.3.0)) | Published (SSH-signed tag `96e98bc5` → `119cafd9`) | Edge `v1.2.0` |
 | [ferrum-foundry](https://github.com/ferrum-edge/ferrum-foundry) | Admin panel for a Ferrum Edge gateway. | [`v1.2.0`](https://github.com/ferrum-edge/ferrum-foundry/releases/tag/v1.2.0) | Published (multi-arch Docker Hub/GHCR images, commit `29e011c0`, digest `sha256:0190c2abb2ddc52be26a9989f03ab41dd13f0165790b423808ba17664fc73214`) | Edge `v1.2.0` + `contracts-edge-1.2.0` |
 | [ferrum-nexus](https://github.com/ferrum-edge/ferrum-nexus) | Portal for discovering, publishing, securing, and enabling APIs served through Ferrum Edge. | [`v1.2.0`](https://github.com/ferrum-edge/ferrum-nexus/releases/tag/v1.2.0) | Published (tagged source build, commit `45effff3`) | Edge `v1.2.0` + `contracts-edge-1.2.0` |
@@ -29,16 +29,18 @@ contract baseline (tag `96e98bc5935049d0175bcb95838042c555bc9994` → commit
 `119cafd9bb306fb0bad461cd97b5189134538935`). Check each project's compatibility record and release
 notes before pairing it with a different gateway version.
 
-Ferrum Edge [`v1.3.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.3.0) (@@EDGE130_DATE_ISO@@, commit
-`@@EDGE130_SHA@@`, image digest
-`sha256:@@EDGE130_IMAGE_DEFAULT@@`) is the current gateway
+Ferrum Edge [`v1.3.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.3.0) (2026-12-24, commit
+`31b54427a73511f4702121b35bbc8f4b194f2718`, image digest
+`sha256:488185ef6d923238c1d6ee6403c7ae7775017138a6ca11d1b5fb8d2cdfee47cb`) is the current gateway
 release: a minor release that adds no migrations and refuses no setting that 1.2.1 accepts. Its contracts release is
 [`contracts-edge-1.3.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.3.0)
-(tag `@@CONTRACTS130_TAG_OBJECT@@` → commit
-`@@CONTRACTS130_SHA@@`).
+(tag `f82b8ba1b1c327681c0698e83913bcee80da48f8` → commit
+`33e9ca2d530faca2a30895f0fa1908b16701b23b`).
 
 The companions (every project above except the gateway and the contracts) were released against Edge v1.2.0.
-@@CHECK130_PROFILE@@
+Their checks also passed on the exact source commits of Edge v1.2.1 (December 22, 2026) and v1.3.0 (December 24, 2026), so you can run them with v1.2.1 and v1.3.0; no companion update is needed.
+In a Ferrum Anvil gateway profile, choose 1.2.0: Anvil has no separate catalog for 1.2.1 or 1.3.0. GitForgeOps validates with
+the Edge v1.2.0 binary, which refuses the options that are new in 1.3.0.
 
 Control and data planes must run the same Ferrum Edge version, so upgrade them together, also from
 1.2 to 1.3; see [Upgrading to 1.3.0](https://github.com/ferrum-edge/ferrum-edge/blob/v1.3.0/docs/upgrade_guide.md#upgrading-to-130).
