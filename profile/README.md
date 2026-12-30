@@ -10,24 +10,24 @@ Website: [ferrumedge.com](https://ferrumedge.com) · [Install guides](https://fe
 
 | Project | What it is | Current release | Status | Pinned compatibility |
 | --- | --- | --- | --- | --- |
-| [ferrum-edge](https://github.com/ferrum-edge/ferrum-edge) | The gateway: proxy, API gateway, AI gateway, and mesh. | [`v1.6.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.6.0) | Published (binaries + multi-arch Docker Hub/GHCR images, `-ebpf`, `-ebpf-tools`) | Commit `@@EDGE_COMMIT_8@@` |
-| [ferrum-contracts](https://github.com/ferrum-edge/ferrum-contracts) | Versioned cross-product wire contracts: schemas, vocabularies, and conformance fixtures. | [`contracts-edge-1.6.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.6.0) | Published (SSH-signed tag `@@CONTRACTS_TAG_OBJECT_8@@` → `@@CONTRACTS_COMMIT_8@@`) | Edge `v1.6.0` |
-| [ferrum-foundry](https://github.com/ferrum-edge/ferrum-foundry) | Admin panel for a Ferrum Edge gateway. | [`v1.6.0`](https://github.com/ferrum-edge/ferrum-foundry/releases/tag/v1.6.0) | Published (multi-arch Docker Hub/GHCR images, commit `@@FOUNDRY_COMMIT_8@@`, digest `sha256:@@FOUNDRY_IMAGE_DIGEST@@`) | Edge `v1.6.0` + `contracts-edge-1.6.0` |
-| [ferrum-nexus](https://github.com/ferrum-edge/ferrum-nexus) | Portal for discovering, publishing, securing, and enabling APIs served through Ferrum Edge. | [`v1.6.0`](https://github.com/ferrum-edge/ferrum-nexus/releases/tag/v1.6.0) | Published (tagged source build, commit `@@NEXUS_COMMIT_8@@`) | Edge `v1.6.0` + `contracts-edge-1.6.0` |
-| [ferrum-alloy](https://github.com/ferrum-edge/ferrum-alloy) | Toolkit for Rust API services on Axum, built to run behind Ferrum Edge. | [`v1.6.0`](https://github.com/ferrum-edge/ferrum-alloy/releases/tag/v1.6.0) | Published ([crates.io](https://crates.io/crates/ferrum-alloy/1.6.0) + Git tag, SBOM, commit `@@ALLOY_COMMIT_8@@`) | Edge `v1.6.0` (also supports `v1.5.0`) + `contracts-edge-1.6.0` |
-| [ferrum-anvil](https://github.com/ferrum-edge/ferrum-anvil) | Desktop and command-line API testing client. | [`anvil-v1.6.0`](https://github.com/ferrum-edge/ferrum-anvil/releases/tag/anvil-v1.6.0) (`1.6.0`) | Published (35 verified desktop/CLI/SBOM/updater assets + [crates.io](https://crates.io/crates/ferrum-anvil-cli/1.6.0), commit `@@ANVIL_COMMIT_8@@`) | Edge `v1.6.0` + `contracts-edge-1.6.0` + Alloy `v1.0.0` |
-| [ferrum-edge-git-forge-ops](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops) | GitOps workflow for managing Ferrum Edge configuration through pull requests. | [`v1.6.0`](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/releases/tag/v1.6.0) | Published (multi-arch Docker Hub/GHCR images + [crates.io](https://crates.io/crates/gitforgeops/1.6.0), commit `@@GFO_COMMIT_8@@`, digest `sha256:@@GFO_IMAGE_DIGEST@@`) | Edge `v1.6.0` + `contracts-edge-1.6.0` |
-| [ferrum-migration](https://github.com/ferrum-edge/ferrum-migration) | Offline CLI that converts Kong, NGINX, Traefik, Envoy, Istio ingress, and (with documented limits) Tyk configuration into Ferrum Edge resources, settings, and a migration report; anything it cannot reproduce safely is refused or reported. | [`v1.6.0`](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.6.0) | Published ([PyPI](https://pypi.org/project/ferrum-migration/1.6.0/) & GitHub Releases, commit `@@MIGRATION_COMMIT_8@@`) | Edge `v1.6.0` |
+| [ferrum-edge](https://github.com/ferrum-edge/ferrum-edge) | The gateway: proxy, API gateway, AI gateway, and mesh. | [`v1.6.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.6.0) | Published (binaries + multi-arch Docker Hub/GHCR images, `-ebpf`, `-ebpf-tools`) | Commit `2c97e587` |
+| [ferrum-contracts](https://github.com/ferrum-edge/ferrum-contracts) | Versioned cross-product wire contracts: schemas, vocabularies, and conformance fixtures. | [`contracts-edge-1.6.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.6.0) | Published (SSH-signed tag `93ada44d` → `844e283d`) | Edge `v1.6.0` |
+| [ferrum-foundry](https://github.com/ferrum-edge/ferrum-foundry) | Admin panel for a Ferrum Edge gateway. | [`v1.6.0`](https://github.com/ferrum-edge/ferrum-foundry/releases/tag/v1.6.0) | Published (multi-arch Docker Hub/GHCR images, commit `d1d9a651`, digest `sha256:956b4758726fec5ba00a5ea947b5ce7343683bfffe2f877b17cdbbb113522d24`) | Edge `v1.6.0` + `contracts-edge-1.6.0` |
+| [ferrum-nexus](https://github.com/ferrum-edge/ferrum-nexus) | Portal for discovering, publishing, securing, and enabling APIs served through Ferrum Edge. | [`v1.6.0`](https://github.com/ferrum-edge/ferrum-nexus/releases/tag/v1.6.0) | Published (tagged source build, commit `b055ae5a`) | Edge `v1.6.0` + `contracts-edge-1.6.0` |
+| [ferrum-alloy](https://github.com/ferrum-edge/ferrum-alloy) | Toolkit for Rust API services on Axum, built to run behind Ferrum Edge. | [`v1.6.0`](https://github.com/ferrum-edge/ferrum-alloy/releases/tag/v1.6.0) | Published ([crates.io](https://crates.io/crates/ferrum-alloy/1.6.0) + Git tag, SBOM, commit `e3ee933d`) | Edge `v1.6.0` (also supports `v1.5.0`) + `contracts-edge-1.6.0` |
+| [ferrum-anvil](https://github.com/ferrum-edge/ferrum-anvil) | Desktop and command-line API testing client. | [`anvil-v1.6.0`](https://github.com/ferrum-edge/ferrum-anvil/releases/tag/anvil-v1.6.0) (`1.6.0`) | Published (35 verified desktop/CLI/SBOM/updater assets + [crates.io](https://crates.io/crates/ferrum-anvil-cli/1.6.0), commit `d3ee7411`) | Edge `v1.6.0` + `contracts-edge-1.6.0` + Alloy `v1.0.0` |
+| [ferrum-edge-git-forge-ops](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops) | GitOps workflow for managing Ferrum Edge configuration through pull requests. | [`v1.6.0`](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/releases/tag/v1.6.0) | Published (multi-arch Docker Hub/GHCR images + [crates.io](https://crates.io/crates/gitforgeops/1.6.0), commit `a102deed`, digest `sha256:c51a91d27a6a1198c2300fd178c6e88ec80871d0661cee61de28492699e24f83`) | Edge `v1.6.0` + `contracts-edge-1.6.0` |
+| [ferrum-migration](https://github.com/ferrum-edge/ferrum-migration) | Offline CLI that converts Kong, NGINX, Traefik, Envoy, Istio ingress, and (with documented limits) Tyk configuration into Ferrum Edge resources, settings, and a migration report; anything it cannot reproduce safely is refused or reported. | [`v1.6.0`](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.6.0) | Published ([PyPI](https://pypi.org/project/ferrum-migration/1.6.0/) & GitHub Releases, commit `c8e05502`) | Edge `v1.6.0` |
 
 All 8 projects are published as 1.6.0. The companions, which are every project above except the gateway
 and the contracts, are qualified on Ferrum Edge
-[`v1.6.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.6.0) (@@EDGE_DATE_ISO@@, commit
-`@@EDGE_COMMIT@@`, multi-arch Docker Hub/GHCR image digest
-`sha256:@@EDGE_IMAGE_DIGEST@@`, with `v1.6.0-ebpf` and
+[`v1.6.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.6.0) (2026-12-30, commit
+`2c97e5870c91b6bef1e553496b6722a6fdb5f832`, multi-arch Docker Hub/GHCR image digest
+`sha256:ee8f41fba300e079d6955a0a88442904db18722513c74c68d3636b6e3099e076`, with `v1.6.0-ebpf` and
 `v1.6.0-ebpf-tools` variants) and, where applicable, the SSH-signed
 [`contracts-edge-1.6.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.6.0)
-contract release (tag `@@CONTRACTS_TAG_OBJECT@@` → commit
-`@@CONTRACTS_COMMIT@@`). Alloy also supports Edge `v1.5.0`. Check each
+contract release (tag `93ada44d275bd689083e06132b649b6a29be878a` → commit
+`844e283df52724a5ca98255224d44b702e5bc9ac`). Alloy also supports Edge `v1.5.0`. Check each
 project's compatibility record and release notes before pairing it with a different gateway version.
 
 Ferrum Edge 1.6.0 is a minor release that refuses settings which earlier releases accepted but did not enforce: some mesh policies,
@@ -56,7 +56,7 @@ These repositories ship and install the Ferrum suite. They are not part of the r
 
 | Project | What it is | Status |
 | --- | --- | --- |
-| [ferrum-bastion](https://github.com/ferrum-edge/ferrum-bastion) | CLI that deploys the Ferrum product suite with Docker Compose, Helm, Ansible, or OpenTofu/Terraform from one `ferrum-stack.yaml`, pinned to a catalog of suite releases (current suite `@@BASTION_SUITE@@` pins the 1.6.0 releases). | Published ([`v1.6.0`](https://github.com/ferrum-edge/ferrum-bastion/releases/tag/v1.6.0): programs for Linux and macOS, commit `@@BASTION_COMMIT_8@@`). Docker Compose, Kubernetes and Linux hosts are partly tested; AWS, Azure and Google Cloud are experimental and were never applied by the project |
+| [ferrum-bastion](https://github.com/ferrum-edge/ferrum-bastion) | CLI that deploys the Ferrum product suite with Docker Compose, Helm, Ansible, or OpenTofu/Terraform from one `ferrum-stack.yaml`, pinned to a catalog of suite releases (current suite `2026.12.3` pins the 1.6.0 releases). | Published ([`v1.6.0`](https://github.com/ferrum-edge/ferrum-bastion/releases/tag/v1.6.0): programs for Linux and macOS, commit `3f3d37fa`). Docker Compose, Kubernetes and Linux hosts are partly tested; AWS, Azure and Google Cloud are experimental and were never applied by the project |
 | [homebrew-tap](https://github.com/ferrum-edge/homebrew-tap) | Homebrew tap for macOS and Linux: `ferrum-edge`, `ferrum-anvil-cli`, `ferrum-migration`, `ferrum-gitforgeops`, and `ferrum-anvil-desktop`. | Available (`brew install ferrum-edge/tap/<formula>`) |
 
 ### Get started
@@ -70,16 +70,16 @@ These repositories ship and install the Ferrum suite. They are not part of the r
   companion except Migration vendors.
 - **Foundry:** pull `ferrumedge/ferrum-foundry:v1.6.0` (or
   `ghcr.io/ferrum-edge/ferrum-foundry:v1.6.0`, multi-arch digest
-  `sha256:@@FOUNDRY_IMAGE_DIGEST@@`, commit
-  `@@FOUNDRY_COMMIT@@`) from the
+  `sha256:956b4758726fec5ba00a5ea947b5ce7343683bfffe2f877b17cdbbb113522d24`, commit
+  `d1d9a6510c91c2632b914c48e2778eee5e2da8c2`) from the
   [v1.6.0 release](https://github.com/ferrum-edge/ferrum-foundry/releases/tag/v1.6.0)
-  ([release workflow run](https://github.com/ferrum-edge/ferrum-foundry/actions/runs/@@FOUNDRY_RELEASE_RUN@@)),
+  ([release workflow run](https://github.com/ferrum-edge/ferrum-foundry/actions/runs/52725718244)),
   and review the
   [v1.6.0 release notes](https://github.com/ferrum-edge/ferrum-foundry/blob/v1.6.0/docs/release-notes/v1.6.0.md)
   and [getting-started guide](https://github.com/ferrum-edge/ferrum-foundry/blob/v1.6.0/docs/getting-started.md).
   The copies inside the `v1.6.0` tag were written before publication, and the starter in a `v1.6.0` checkout still
   defaults to the v1.5.0 image, so there run
-  `FOUNDRY_IMAGE=ferrumedge/ferrum-foundry@sha256:@@FOUNDRY_IMAGE_DIGEST@@ ./bootstrap-demo.sh`.
+  `FOUNDRY_IMAGE=ferrumedge/ferrum-foundry@sha256:956b4758726fec5ba00a5ea947b5ce7343683bfffe2f877b17cdbbb113522d24 ./bootstrap-demo.sh`.
 - **Nexus:** follow the
   [getting-started walkthrough](https://github.com/ferrum-edge/ferrum-nexus/blob/v1.6.0/docs/getting-started.md)
   and review the [v1.6.0 release notes](https://github.com/ferrum-edge/ferrum-nexus/releases/tag/v1.6.0). An existing installation
@@ -90,21 +90,21 @@ These repositories ship and install the Ferrum suite. They are not part of the r
   [getting-started guide](https://github.com/ferrum-edge/ferrum-alloy/blob/v1.6.0/docs/getting-started.md).
   Read the [upgrade notes](https://github.com/ferrum-edge/ferrum-alloy/blob/v1.6.0/docs/releases/v1.6.0.md#upgrade-notes) when you come from 1.5.
 - **Anvil:** download desktop or CLI packages (35 verified desktop/CLI/SBOM/updater assets, commit
-  `@@ANVIL_COMMIT@@`) from the
+  `d3ee7411fde8430e065e4659f7830ed160a46dc4`) from the
   [`anvil-v1.6.0` release](https://github.com/ferrum-edge/ferrum-anvil/releases/tag/anvil-v1.6.0), follow the
   [Anvil README](https://github.com/ferrum-edge/ferrum-anvil/blob/anvil-v1.6.0/README.md), and review the
   [1.6.0 upgrade guide](https://github.com/ferrum-edge/ferrum-anvil/blob/anvil-v1.6.0/docs/upgrade-guide.md#160). From 1.5.0 on, release files have
   signed [build provenance](https://github.com/ferrum-edge/ferrum-anvil/blob/anvil-v1.6.0/SECURITY.md#release-integrity).
 - **GitForgeOps:** pull `ferrumedge/ferrum-edge-git-forge-ops:v1.6.0` (or
   `ghcr.io/ferrum-edge/ferrum-edge-git-forge-ops:v1.6.0`, multi-arch digest
-  `sha256:@@GFO_IMAGE_DIGEST@@`, commit
-  `@@GFO_COMMIT@@`) from the
+  `sha256:c51a91d27a6a1198c2300fd178c6e88ec80871d0661cee61de28492699e24f83`, commit
+  `a102deedb8070a875ca370fce08aa7913da7e2fe`) from the
   [v1.6.0 release](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/releases/tag/v1.6.0) and follow the
   [Quickstart](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/blob/v1.6.0/docs/quickstart.md). To update a copy of the template, see
   [template updates](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/blob/v1.6.0/docs/template-updates.md#when-the-supply-chain-check-refuses-the-update).
 - **Migration:** run `pip install ferrum-migration` via
   [PyPI](https://pypi.org/project/ferrum-migration/1.6.0/) or download the wheel/sdist (with
-  `SHA256SUMS`, commit `@@MIGRATION_COMMIT@@`) from the
+  `SHA256SUMS`, commit `c8e055029f2039feb5ded97f72843b392574e732`) from the
   [v1.6.0 release](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.6.0), then follow
   the [ferrum-migration README](https://github.com/ferrum-edge/ferrum-migration/blob/v1.6.0/README.md). Tyk Gateway is a source from
   1.5.0 on, with [documented limits](https://github.com/ferrum-edge/ferrum-migration/blob/v1.6.0/README.md#limitations-read-before-serving-any-traffic).
