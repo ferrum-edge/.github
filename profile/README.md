@@ -11,7 +11,7 @@ Website: [ferrumedge.com](https://ferrumedge.com) · [Install guides](https://fe
 | Project | What it is | Current release | Status | Pinned compatibility |
 | --- | --- | --- | --- | --- |
 | [ferrum-edge](https://github.com/ferrum-edge/ferrum-edge) | The gateway: proxy, API gateway, AI gateway, and mesh. | [`v1.7.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.7.0) | Published (binaries + multi-arch Docker Hub/GHCR images, `-ebpf`, `-ebpf-tools`) | Commit `4b510626` |
-| [ferrum-contracts](https://github.com/ferrum-edge/ferrum-contracts) | Versioned cross-product wire contracts: schemas, vocabularies, and conformance fixtures. | [`contracts-edge-1.6.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.6.0) | Published (SSH-signed tag `93ada44d` → `844e283d`) | Edge `v1.6.0` |
+| [ferrum-contracts](https://github.com/ferrum-edge/ferrum-contracts) | Versioned cross-product wire contracts: schemas, vocabularies, and conformance fixtures. | [`contracts-edge-1.7.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.7.0) | Published (SSH-signed tag `f452b592` → `bdc4689f`) | Edge `v1.7.0`; every companion except Migration vendors [`contracts-edge-1.6.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.6.0) |
 | [ferrum-foundry](https://github.com/ferrum-edge/ferrum-foundry) | Admin panel for a Ferrum Edge gateway. | [`v1.6.0`](https://github.com/ferrum-edge/ferrum-foundry/releases/tag/v1.6.0) | Published (multi-arch Docker Hub/GHCR images, commit `d1d9a651`, digest `sha256:956b4758726fec5ba00a5ea947b5ce7343683bfffe2f877b17cdbbb113522d24`) | Edge `v1.6.0` + `contracts-edge-1.6.0` |
 | [ferrum-nexus](https://github.com/ferrum-edge/ferrum-nexus) | Portal for discovering, publishing, securing, and enabling APIs served through Ferrum Edge. | [`v1.6.0`](https://github.com/ferrum-edge/ferrum-nexus/releases/tag/v1.6.0) | Published (tagged source build, commit `b055ae5a`) | Edge `v1.6.0` + `contracts-edge-1.6.0` |
 | [ferrum-alloy](https://github.com/ferrum-edge/ferrum-alloy) | Toolkit for Rust API services on Axum, built to run behind Ferrum Edge. | [`v1.6.0`](https://github.com/ferrum-edge/ferrum-alloy/releases/tag/v1.6.0) | Published ([crates.io](https://crates.io/crates/ferrum-alloy/1.6.0) + Git tag, SBOM, commit `e3ee933d`) | Edge `v1.6.0` (also supports `v1.5.0`) + `contracts-edge-1.6.0` |
@@ -19,7 +19,7 @@ Website: [ferrumedge.com](https://ferrumedge.com) · [Install guides](https://fe
 | [ferrum-edge-git-forge-ops](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops) | GitOps workflow for managing Ferrum Edge configuration through pull requests. | [`v1.6.0`](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/releases/tag/v1.6.0) | Published (multi-arch Docker Hub/GHCR images + [crates.io](https://crates.io/crates/gitforgeops/1.6.0), commit `a102deed`, digest `sha256:c51a91d27a6a1198c2300fd178c6e88ec80871d0661cee61de28492699e24f83`) | Edge `v1.6.0` + `contracts-edge-1.6.0` |
 | [ferrum-migration](https://github.com/ferrum-edge/ferrum-migration) | Offline CLI that converts Kong, NGINX, Traefik, Envoy, Istio ingress, and (with documented limits) Tyk configuration into Ferrum Edge resources, settings, and a migration report; anything it cannot reproduce safely is refused or reported. | [`v1.6.0`](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.6.0) | Published ([PyPI](https://pypi.org/project/ferrum-migration/1.6.0/) & GitHub Releases, commit `c8e05502`) | Edge `v1.6.0` |
 
-The gateway is published as 1.7.0 and the other projects as 1.6.0. **If a route uses `ai_semantic_firewall` or `ai_semantic_cache`, upgrade
+The gateway and the contracts are published as 1.7.0, and the companions as 1.6.0. **If a route uses `ai_semantic_firewall` or `ai_semantic_cache`, upgrade
 the gateway to [`v1.7.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.7.0)**: it fixes a security problem in these two plugins
 ([GHSA-7qw3-mh9h-85g8](https://github.com/ferrum-edge/ferrum-edge/security/advisories/GHSA-7qw3-mh9h-85g8)). `v1.7.0` was published on
 2026-12-31 (commit `4b510626b22ca87b3625f7d3db5a550a617899a8`, multi-arch Docker Hub/GHCR image digest
@@ -71,7 +71,7 @@ These repositories ship and install the Ferrum suite. They are not part of the r
   [ferrum-edge README](https://github.com/ferrum-edge/ferrum-edge/blob/v1.7.0/README.md).
 - **Contracts:** inspect the pinned wire schemas, vocabularies, and conformance fixtures at
   [`contracts-edge-1.6.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.6.0), which every
-  companion except Migration vendors.
+  companion except Migration vendors, or at [`contracts-edge-1.7.0`](https://github.com/ferrum-edge/ferrum-contracts/releases/tag/contracts-edge-1.7.0) for the newest gateway.
 - **Foundry:** pull `ferrumedge/ferrum-foundry:v1.6.0` (or
   `ghcr.io/ferrum-edge/ferrum-foundry:v1.6.0`, multi-arch digest
   `sha256:956b4758726fec5ba00a5ea947b5ce7343683bfffe2f877b17cdbbb113522d24`, commit
