@@ -30,7 +30,8 @@ brew install ferrum-edge/tap/ferrum-edge
 ### License
 
 - **Alloy and Anvil** are open source under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), free for
-  commercial use. This applies to `main` and every release after 1.7.0; earlier releases keep the license they shipped with.
+  commercial use. This applies to `main` and every release after 1.7.0; 1.7.0 and earlier keep the license they shipped
+  with.
 - **Every other project** is source-available under the
   [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Commercial use requires a
   separate license from Ferrum Edge LLC.
