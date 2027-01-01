@@ -19,8 +19,8 @@ brew install ferrum-edge/tap/ferrum-edge
 | [Edge](https://github.com/ferrum-edge/ferrum-edge) | The gateway |
 | [Foundry](https://github.com/ferrum-edge/ferrum-foundry) | Admin panel for the gateway |
 | [Nexus](https://github.com/ferrum-edge/ferrum-nexus) | Developer portal for publishing and discovering APIs |
-| [Alloy](https://github.com/ferrum-edge/ferrum-alloy) | Toolkit for building Rust API services on Axum |
-| [Anvil](https://github.com/ferrum-edge/ferrum-anvil) | Desktop and command-line API testing client |
+| [Alloy](https://github.com/ferrum-edge/ferrum-alloy) | Toolkit for building Rust API services on Axum (Apache 2.0 after 1.7.0) |
+| [Anvil](https://github.com/ferrum-edge/ferrum-anvil) | Desktop and command-line API testing client (Apache 2.0 after 1.7.0) |
 | [GitForgeOps](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops) | Manage gateway configuration through pull requests |
 | [Migration](https://github.com/ferrum-edge/ferrum-migration) | Convert Kong, NGINX, Traefik, Envoy, Istio ingress, or Tyk configuration |
 | [Bastion](https://github.com/ferrum-edge/ferrum-bastion) | Deploy the suite with Compose, Helm, Ansible, or OpenTofu/Terraform (cloud targets are experimental) |
@@ -29,8 +29,12 @@ brew install ferrum-edge/tap/ferrum-edge
 
 ### License
 
-Source-available under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0).
-Commercial use requires a separate license from Ferrum Edge LLC.
+- **Alloy and Anvil** are open source under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), free for
+  commercial use. This applies to `main` and every release after 1.7.0; 1.7.0 and earlier stay under the PolyForm terms
+  below.
+- **Every other project** is source-available under the
+  [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Commercial use requires a
+  separate license from Ferrum Edge LLC.
 
 ### Contributing
 
