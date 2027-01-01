@@ -17,7 +17,7 @@ Website: [ferrumedge.com](https://ferrumedge.com) · [Install guides](https://fe
 | [ferrum-alloy](https://github.com/ferrum-edge/ferrum-alloy) | Toolkit for Rust API services on Axum, built to run behind Ferrum Edge. | [`v1.7.0`](https://github.com/ferrum-edge/ferrum-alloy/releases/tag/v1.7.0) | Published ([crates.io](https://crates.io/crates/ferrum-alloy/1.7.0) + Git tag, SBOM, commit `82ecc460`) | Edge `v1.7.0` (also supports `v1.6.0`) + `contracts-edge-1.7.0` |
 | [ferrum-anvil](https://github.com/ferrum-edge/ferrum-anvil) | Desktop and command-line API testing client. | [`anvil-v1.7.0`](https://github.com/ferrum-edge/ferrum-anvil/releases/tag/anvil-v1.7.0) (`1.7.0`) | Published (35 verified desktop/CLI/SBOM/updater assets + [crates.io](https://crates.io/crates/ferrum-anvil-cli/1.7.0), commit `d8137cf0`) | Edge `v1.7.0` + `contracts-edge-1.7.0` + Alloy `v1.0.0` |
 | [ferrum-edge-git-forge-ops](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops) | GitOps workflow for managing Ferrum Edge configuration through pull requests. | [`v1.7.0`](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/releases/tag/v1.7.0) | Published (multi-arch Docker Hub/GHCR images + [crates.io](https://crates.io/crates/gitforgeops/1.7.0), commit `93240bf4`, digest `sha256:cefa22add2cf10b8cb77ca8245c3ec8de2f648872ab1dd4ebe2cd6f216a56584`) | Edge `v1.7.0` + `contracts-edge-1.7.0` |
-| [ferrum-migration](https://github.com/ferrum-edge/ferrum-migration) | Offline CLI that converts Kong, NGINX, Traefik, Envoy, Istio ingress, and (with documented limits) Tyk configuration into Ferrum Edge resources, settings, and a migration report; anything it cannot reproduce safely is refused or reported. | [`v1.7.0`](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.7.0) | Published ([PyPI](https://pypi.org/project/ferrum-migration/1.7.0/) & GitHub Releases, commit `900a7b1c`) | Edge `v1.7.0` |
+| [ferrum-migration](https://github.com/ferrum-edge/ferrum-migration) | Offline CLI that converts Kong, NGINX, Traefik, Envoy, Istio ingress, and (with documented limits) Tyk configuration into Ferrum Edge resources, settings, and a migration report; anything it cannot reproduce safely is refused or reported. | [`v1.7.1`](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.7.1) | Published ([PyPI](https://pypi.org/project/ferrum-migration/1.7.1/) & GitHub Releases, commit `a45a9852`) | Edge `v1.7.0` |
 
 Every project above is published as 1.7.0; the companions are all of them except the gateway and the contracts. **If a route uses
 `ai_semantic_firewall` or `ai_semantic_cache`, upgrade the gateway to [`v1.7.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.7.0)**:
@@ -47,7 +47,8 @@ Some companions need more than a new version when you go from 1.6 to 1.7:
 - **Ferrum Migration 1.7.0 refuses or reports settings that 1.6.0 lost without a word.** Some inputs now end with exit code 4, for example an
   NGINX file that includes its sites from other files. If the converter cannot tell whether an NGINX route passes WebSocket upgrades, the route
   now answers them with 403, and only a warning in the report says so. A CI pipeline can stay on `ferrum-migration==1.6.0` until you have
-  read the report.
+  read the report. For Kong, use 1.7.1: older releases read quoted switches, such as `credentials: "false"` in `cors`, and decK placeholders
+  wrongly. Convert such files again.
 - **GitForgeOps template copies from 1.6.0 or older need two pull requests**: first the new dependency audit policy, then the rest. From 1.5.0 or
   older, the first one also takes the new supply-chain checker.
 - **Ferrum Alloy 1.7.0 refuses a diagnostics request** if your authorizer needs more than 5 seconds for its answer.
@@ -111,11 +112,11 @@ These repositories ship and install the Ferrum suite. They are not part of the r
   [Quickstart](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/blob/v1.7.0/docs/quickstart.md). To update a copy of the template, see
   [template updates](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/blob/v1.7.0/docs/template-updates.md#when-the-dependency-audit-refuses-the-update).
 - **Migration:** run `pip install ferrum-migration` via
-  [PyPI](https://pypi.org/project/ferrum-migration/1.7.0/) or download the wheel/sdist (with
-  `SHA256SUMS`, commit `900a7b1cebe7e187d0dae33f0ada2cc815c3489d`) from the
-  [v1.7.0 release](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.7.0), then follow
-  the [ferrum-migration README](https://github.com/ferrum-edge/ferrum-migration/blob/v1.7.0/README.md). Tyk Gateway is a source from
-  1.5.0 on, with [documented limits](https://github.com/ferrum-edge/ferrum-migration/blob/v1.7.0/README.md#limitations-read-before-serving-any-traffic).
+  [PyPI](https://pypi.org/project/ferrum-migration/1.7.1/) or download the wheel/sdist (with
+  `SHA256SUMS`, commit `a45a98521b99d15ae6491b18dca1edb1a62f0ba3`) from the
+  [v1.7.1 release](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.7.1), then follow
+  the [ferrum-migration README](https://github.com/ferrum-edge/ferrum-migration/blob/v1.7.1/README.md). Tyk Gateway is a source from
+  1.5.0 on, with [documented limits](https://github.com/ferrum-edge/ferrum-migration/blob/v1.7.1/README.md#limitations-read-before-serving-any-traffic).
 - **Homebrew:** run `brew install ferrum-edge/tap/ferrum-edge` (or `ferrum-anvil-cli`, `ferrum-migration`,
   `ferrum-gitforgeops`, `ferrum-anvil-desktop`); see the
   [homebrew-tap README](https://github.com/ferrum-edge/homebrew-tap/blob/main/README.md) for supported platforms
