@@ -19,7 +19,8 @@ Website: [ferrumedge.com](https://ferrumedge.com) · [Install guides](https://fe
 | [ferrum-edge-git-forge-ops](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops) | GitOps workflow for managing Ferrum Edge configuration through pull requests. | [`v1.7.0`](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/releases/tag/v1.7.0) | Published (multi-arch Docker Hub/GHCR images + [crates.io](https://crates.io/crates/gitforgeops/1.7.0), commit `93240bf4`, digest `sha256:cefa22add2cf10b8cb77ca8245c3ec8de2f648872ab1dd4ebe2cd6f216a56584`) | Edge `v1.7.0` + `contracts-edge-1.7.0` |
 | [ferrum-migration](https://github.com/ferrum-edge/ferrum-migration) | Offline CLI that converts Kong, NGINX, Traefik, Envoy, Istio ingress, and (with documented limits) Tyk configuration into Ferrum Edge resources, settings, and a migration report; anything it cannot reproduce safely is refused or reported. | [`v1.7.1`](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.7.1) | Published ([PyPI](https://pypi.org/project/ferrum-migration/1.7.1/) & GitHub Releases, commit `a45a9852`) | Edge `v1.7.0` |
 
-Every project above is published as 1.7.0; the companions are all of them except the gateway and the contracts. **If a route uses
+Every project above is published as 1.7.0, and ferrum-migration also has the patch release 1.7.1; the companions
+are all of them except the gateway and the contracts. **If a route uses
 `ai_semantic_firewall` or `ai_semantic_cache`, upgrade the gateway to [`v1.7.0`](https://github.com/ferrum-edge/ferrum-edge/releases/tag/v1.7.0)**:
 it fixes a security problem in these two plugins
 ([GHSA-7qw3-mh9h-85g8](https://github.com/ferrum-edge/ferrum-edge/security/advisories/GHSA-7qw3-mh9h-85g8)).
@@ -47,8 +48,10 @@ Some companions need more than a new version when you go from 1.6 to 1.7:
 - **Ferrum Migration 1.7.0 refuses or reports settings that 1.6.0 lost without a word.** Some inputs now end with exit code 4, for example an
   NGINX file that includes its sites from other files. If the converter cannot tell whether an NGINX route passes WebSocket upgrades, the route
   now answers them with 403, and only a warning in the report says so. A CI pipeline can stay on `ferrum-migration==1.6.0` until you have
-  read the report. For Kong, use 1.7.1: older releases read quoted switches, such as `credentials: "false"` in `cors`, and decK placeholders
-  wrongly. Convert such files again.
+  read the report. For Kong, use 1.7.1: older releases read some switches wrongly if the value is not a plain `true` or `false`, for
+  example `credentials: "false"` in `cors`, `strip_path: 0` or a decK placeholder. 1.7.1 refuses the affected routes (exit code 4). Write
+  such values as `true` or `false`, or let decK fill in its placeholders with `deck file render --populate-env-vars`, and convert the file
+  again. The [changelog](https://github.com/ferrum-edge/ferrum-migration/blob/v1.7.1/CHANGELOG.md) lists the affected settings.
 - **GitForgeOps template copies from 1.6.0 or older need two pull requests**: first the new dependency audit policy, then the rest. From 1.5.0 or
   older, the first one also takes the new supply-chain checker.
 - **Ferrum Alloy 1.7.0 refuses a diagnostics request** if your authorizer needs more than 5 seconds for its answer.
