@@ -48,7 +48,8 @@ Some companions need more than a new version when you go from 1.6 to 1.7:
   NGINX file that includes its sites from other files. If the converter cannot tell whether an NGINX route passes WebSocket upgrades, the route
   now answers them with 403, and only a warning in the report says so. A CI pipeline can stay on `ferrum-migration==1.6.0` until you have
   read the report.
-- **GitForgeOps template copies from 1.6.0 or older need two pull requests**: first the new dependency audit policy, then the rest.
+- **GitForgeOps template copies from 1.6.0 or older need two pull requests**: first the new dependency audit policy, then the rest. From 1.5.0 or
+  older, the first one also takes the new supply-chain checker.
 - **Ferrum Alloy 1.7.0 refuses a diagnostics request** if your authorizer needs more than 5 seconds for its answer.
 - **Ferrum Bastion 1.7.0 needs a new lock** for every stack, also when the stack stays on its suite.
 
