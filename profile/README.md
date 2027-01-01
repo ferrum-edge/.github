@@ -50,8 +50,8 @@ Some companions need more than a new version when you go from 1.6 to 1.7:
   now answers them with 403, and only a warning in the report says so. A CI pipeline can stay on `ferrum-migration==1.6.0` until you have
   read the report. For Kong, use 1.7.1: older releases read some switches wrongly if the value is not a plain `true` or `false`, for
   example `credentials: "false"` in `cors`, `strip_path: 0` or a decK placeholder. 1.7.1 refuses the affected routes (exit code 4). Write
-  such values as `true` or `false`, or let decK fill in its placeholders with `deck file render --populate-env-vars`, and convert the file
-  again. The [changelog](https://github.com/ferrum-edge/ferrum-migration/blob/v1.7.1/CHANGELOG.md) lists the affected settings.
+  such values as `true` or `false`, or let decK fill in its placeholders with `deck file render kong.yaml --populate-env-vars -o rendered.yaml`,
+  and convert the corrected file again. The [changelog](https://github.com/ferrum-edge/ferrum-migration/blob/v1.7.1/CHANGELOG.md) lists the affected settings.
 - **GitForgeOps template copies from 1.6.0 or older need two pull requests**: first the new dependency audit policy, then the rest. From 1.5.0 or
   older, the first one also takes the new supply-chain checker.
 - **Ferrum Alloy 1.7.0 refuses a diagnostics request** if your authorizer needs more than 5 seconds for its answer.
@@ -114,7 +114,7 @@ These repositories ship and install the Ferrum suite. They are not part of the r
   [v1.7.0 release](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/releases/tag/v1.7.0) and follow the
   [Quickstart](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/blob/v1.7.0/docs/quickstart.md). To update a copy of the template, see
   [template updates](https://github.com/ferrum-edge/ferrum-edge-git-forge-ops/blob/v1.7.0/docs/template-updates.md#when-the-dependency-audit-refuses-the-update).
-- **Migration:** run `pip install ferrum-migration` via
+- **Migration:** run `pip install ferrum-migration==1.7.1` via
   [PyPI](https://pypi.org/project/ferrum-migration/1.7.1/) or download the wheel/sdist (with
   `SHA256SUMS`, commit `a45a98521b99d15ae6491b18dca1edb1a62f0ba3`) from the
   [v1.7.1 release](https://github.com/ferrum-edge/ferrum-migration/releases/tag/v1.7.1), then follow
